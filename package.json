@@ -1,0 +1,35 @@
+{
+  "name": "petfoodhound-mcp",
+  "version": "1.0.0",
+  "description": "Zero-dependency Model Context Protocol (MCP) server for US pet food and cat litter $/lb unit-price math, calorie-adjusted cost, US market benchmarks, and 30-day feeding budgets.",
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "petfoodhound-mcp": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test test/server.test.mjs"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "pet-food",
+    "price-comparison",
+    "calculator"
+  ],
+  "author": "Marcus Wei <hello@petfoodhound.com>",
+  "license": "MIT",
+  "homepage": "https://petfoodhound.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nateshipley/petfoodhound-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nateshipley/petfoodhound-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
