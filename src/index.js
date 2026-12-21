@@ -6,6 +6,8 @@ import {
   estimateMonthlyFeedingCost,
   listBenchmarks,
 } from "./calculator.js";
+import { searchFdaRecalls } from "./recalls.js";
+import { analyzeIngredients } from "./ingredients.js";
 
 const SERVER_INFO = {
   name: "petfoodhound-mcp",
@@ -118,7 +120,7 @@ const TOOLS = [
   {
     name: "lookup_us_pet_food_benchmarks",
     description:
-      "Return US pet food and cat litter $/lb benchmark medians, minimums, and live PetFoodHound comparison links.",
+      "Return US pet food and cat litter $/lb benchmark medians and minimums across 11 dry, wet, freeze-dried, air-dried, dehydrated, and litter formats.",
     inputSchema: {
       type: "object",
       properties: {
@@ -128,6 +130,42 @@ const TOOLS = [
           default: "all",
         },
       },
+    },
+  },
+  {
+    name: "check_fda_pet_food_recalls",
+    description:
+      "Search 54 official US FDA pet food recalls, market withdrawals, and safety advisories (2017-2026) by brand, pathogen/hazard (e.g., Salmonella, Listeria, Aflatoxin), pet type, or year.",
+    inputSchema: {
+      type: "object",
+      properties: {
+        brand: { type: "string", description: "Brand or manufacturer name (e.g., Purina, Victor, Sportmix)." },
+        hazard: { type: "string", description: "Hazard or contaminant keyword (e.g., Salmonella, Listeria, Vitamin D)." },
+        query: { type: "string", description: "General free-text search query across title and summary." },
+        petType: {
+          type: "string",
+          enum: ["all", "dog", "cat"],
+          default: "all",
+          description: "Filter notices affecting dogs, cats, or all.",
+        },
+        year: { type: "integer", description: "Optional 4-digit year filter (2017-2026)." },
+        limit: { type: "integer", minimum: 1, maximum: 54, default: 15 },
+      },
+    },
+  },
+  {
+    name: "analyze_pet_food_ingredients",
+    description:
+      "Parse a raw pet food ingredient panel to identify top 5 primary ingredients, hidden poultry or grain allergens, legume/pulse ingredient splitting, and controversial additives (BHA, BHT, ethoxyquin, artificial dyes).",
+    inputSchema: {
+      type: "object",
+      properties: {
+        ingredientsText: {
+          type: "string",
+          description: "Raw comma-separated ingredient list copied from a dog or cat food label.",
+        },
+      },
+      required: ["ingredientsText"],
     },
   },
 ];
@@ -180,6 +218,10 @@ function handleRequest(req) {
         data = compareTwoProducts(args);
       } else if (name === "lookup_us_pet_food_benchmarks") {
         data = listBenchmarks(args.category || "all");
+      } else if (name === "check_fda_pet_food_recalls") {
+        data = searchFdaRecalls(args);
+      } else if (name === "analyze_pet_food_ingredients") {
+        data = analyzeIngredients(args);
       } else {
         sendMessage({
           jsonrpc: "2.0",
@@ -223,7 +265,6 @@ process.stdin.setEncoding("utf8");
 process.stdin.on("data", (chunk) => {
   buffer += chunk;
   while (true) {
-    // Support both newline-delimited JSON and Content-Length framed messages
     if (buffer.startsWith("Content-Length:")) {
       const headerEnd = buffer.indexOf("\r\n\r\n");
       if (headerEnd === -1) break;
@@ -249,7 +290,7 @@ process.stdin.on("data", (chunk) => {
     if (!line) continue;
     try {
       handleRequest(JSON.parse(line));
-    } catch (err) {
+    } catch {
       sendMessage({
         jsonrpc: "2.0",
         id: null,

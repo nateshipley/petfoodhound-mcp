@@ -5,7 +5,6 @@ export const BENCHMARKS = {
     minPerLb: 0.56,
     medianPerLb: 4.0,
     estKcalPerLb: 1650,
-    liveUrl: "https://petfoodhound.com/dog-food",
   },
   "wet-dog": {
     label: "US Wet / Canned Dog Food",
@@ -13,7 +12,6 @@ export const BENCHMARKS = {
     minPerLb: 3.88,
     medianPerLb: 6.46,
     estKcalPerLb: 460,
-    liveUrl: "https://petfoodhound.com/dog-food",
   },
   "freeze-dried-dog": {
     label: "US Freeze-Dried Raw Dog Food",
@@ -21,7 +19,6 @@ export const BENCHMARKS = {
     minPerLb: 23.99,
     medianPerLb: 42.23,
     estKcalPerLb: 2100,
-    liveUrl: "https://petfoodhound.com/freeze-dried-dog-food",
   },
   "air-dried-dog": {
     label: "US Air-Dried Dog Food",
@@ -29,7 +26,6 @@ export const BENCHMARKS = {
     minPerLb: 18.0,
     medianPerLb: 27.5,
     estKcalPerLb: 2000,
-    liveUrl: "https://petfoodhound.com/dog-food",
   },
   "dehydrated-dog": {
     label: "US Dehydrated Dog Food",
@@ -37,7 +33,6 @@ export const BENCHMARKS = {
     minPerLb: 8.0,
     medianPerLb: 12.86,
     estKcalPerLb: 1850,
-    liveUrl: "https://petfoodhound.com/dog-food",
   },
   "dry-cat": {
     label: "US Dry Cat Kibble",
@@ -45,7 +40,6 @@ export const BENCHMARKS = {
     minPerLb: 1.0,
     medianPerLb: 5.0,
     estKcalPerLb: 1650,
-    liveUrl: "https://petfoodhound.com/cat-food",
   },
   "wet-cat": {
     label: "US Wet / Canned Cat Food",
@@ -53,7 +47,6 @@ export const BENCHMARKS = {
     minPerLb: 1.82,
     medianPerLb: 10.54,
     estKcalPerLb: 460,
-    liveUrl: "https://petfoodhound.com/cat-food",
   },
   "freeze-dried-cat": {
     label: "US Freeze-Dried Raw Cat Food",
@@ -61,7 +54,6 @@ export const BENCHMARKS = {
     minPerLb: 39.99,
     medianPerLb: 46.45,
     estKcalPerLb: 2100,
-    liveUrl: "https://petfoodhound.com/cat-food",
   },
   "clumping-litter": {
     label: "US Clumping Cat Litter",
@@ -69,7 +61,6 @@ export const BENCHMARKS = {
     minPerLb: 0.43,
     medianPerLb: 1.5,
     estKcalPerLb: 0,
-    liveUrl: "https://petfoodhound.com/cat-litter",
   },
   "non-clumping-litter": {
     label: "US Non-Clumping Cat Litter",
@@ -77,7 +68,6 @@ export const BENCHMARKS = {
     minPerLb: 0.32,
     medianPerLb: 1.68,
     estKcalPerLb: 0,
-    liveUrl: "https://petfoodhound.com/cat-litter",
   },
   "pine-wood-litter": {
     label: "US Pine / Wood Cat Litter",
@@ -85,7 +75,6 @@ export const BENCHMARKS = {
     minPerLb: 0.57,
     medianPerLb: 1.74,
     estKcalPerLb: 0,
-    liveUrl: "https://petfoodhound.com/cat-litter",
   },
 };
 
@@ -178,7 +167,6 @@ export function calculateUnitCost({
     benchmarkMinPerLb: bench.minPerLb,
     diffVsMedianPct,
     marketAssessment,
-    livePricesUrl: bench.liveUrl,
   };
 }
 
@@ -194,7 +182,7 @@ export function estimateMonthlyFeedingCost({
   kcalPerLb,
 }) {
   if (petType !== "dog" && petType !== "cat") {
-    throw new Error("petType must be \"dog\" or \"cat\"");
+    throw new Error('petType must be "dog" or "cat"');
   }
   if (!Number.isFinite(petWeightLb) || petWeightLb <= 0) {
     throw new Error("petWeightLb must be a positive number");
@@ -241,7 +229,6 @@ export function estimateMonthlyFeedingCost({
       pricePer1000Kcal: unitRes.pricePer1000Kcal,
       netWeightLb: unitRes.netWeightLb,
     },
-    calculatorUrl: "https://petfoodhound.com/calculator",
   };
 }
 
@@ -303,9 +290,7 @@ export function listBenchmarks(category = "all") {
 
   return {
     snapshotNote:
-      "US market benchmarks derived from 1,568 tracked listings across 83 brands on PetFoodHound.",
-    liveDatabaseUrl: "https://petfoodhound.com",
-    recallTrackerUrl: "https://petfoodhound.com/dog-food-recalls",
+      "US market $/lb benchmarks derived from 1,500+ retail pet food and cat litter listings across 83 brands.",
     benchmarks: Object.fromEntries(entries),
   };
 }
